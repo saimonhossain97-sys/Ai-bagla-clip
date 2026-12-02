@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101323">
+<title>ClipBangla AI</title>
+<style>
+:root{--bg:#0b1020;--panel:#151c31;--panel2:#1c2540;--text:#f5f7ff;--muted:#aab4cf;--accent:#7c5cff;--cyan:#2dd4bf;--line:#2a3554}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#25204e 0,#0b1020 42%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+.wrap{max-width:1050px;margin:auto;padding:22px 16px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#23c9bd);display:grid;place-items:center;font-size:22px}.pill{font-size:12px;color:#c8c0ff;border:1px solid #5546a4;padding:6px 10px;border-radius:99px}
+.hero{margin:20px 0 26px}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.18;margin:0 0 12px}.hero h1 span{color:#a99aff}.hero p{color:var(--muted);margin:0;line-height:1.7}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:linear-gradient(160deg,#18213a,#12192b);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 15px 40px #0003}.card h2{font-size:18px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tab{border:1px solid var(--line);background:#10182b;color:var(--muted);padding:10px 13px;border-radius:11px;cursor:pointer}.tab.active{background:#30265e;color:white;border-color:#7863df}
+label{display:block;font-size:13px;color:#d7def1;margin:14px 0 7px}input,select{width:100%;background:#0c1426;color:white;border:1px solid #34415f;border-radius:11px;padding:13px;font:inherit;outline:none}input:focus,select:focus{border-color:#8b79ff}
+.drop{border:1.5px dashed #59688f;border-radius:15px;padding:23px 12px;text-align:center;background:#0d1629;cursor:pointer}.drop strong{display:block;margin:8px 0 4px}.drop small{color:var(--muted)}.drop input{display:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:18px;background:linear-gradient(100deg,#7658ff,#3e9ce9);color:white;font-weight:750;font-size:15px;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}
+.preview{display:none;margin-top:12px}.preview video{width:100%;max-height:250px;border-radius:12px;background:#000}.fileinfo{color:var(--muted);font-size:12px;margin-top:7px}
+.feature{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}.ico{width:36px;height:36px;border-radius:11px;background:#2b2853;display:grid;place-items:center;flex-shrink:0}.feature b{font-size:14px}.feature p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.notice{margin-top:16px;background:#29233d;border:1px solid #57477c;border-radius:13px;padding:12px;color:#d9d1ff;font-size:12px;line-height:1.6}
+.status{display:none;margin-top:14px;padding:12px;border-radius:12px;background:#102d2b;border:1px solid #24665d;color:#a9f4e6;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#7784a5;font-size:12px;margin-top:28px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.top{margin-bottom:20px}.card{padding:16px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">▶</div>ClipBangla AI</div><div class="pill">বাংলা AI ভিডিও স্টুডিও</div></header>
+<section class="hero"><h1>লম্বা ভিডিও থেকে <span>Shorts</span><br>আর বাংলা ডাবিং—এক জায়গায়</h1><p>ভিডিও আপলোড করে ক্লিপ, সাবটাইটেল ও বাংলা ভয়েস ডাবিংয়ের কাজ শুরু করুন। মোবাইলেও ব্যবহার উপযোগী।</p></section>
+<div class="grid">
+<section class="card">
+<h2>১. ভিডিও যোগ করুন</h2><p class="sub">ভিডিও ফাইল আপলোড করুন অথবা ভিডিওর লিংক দিন।</p>
+<div class="tabs"><button class="tab active" id="uploadTab">ভিডিও আপলোড</button><button class="tab" id="linkTab">ভিডিও লিংক</button></div>
+<div id="uploadPanel">
+<label class="drop" for="videoFile"><div style="font-size:27px">⬆️</div><strong>এখানে ভিডিও নির্বাচন করুন</strong><small>MP4, MOV, WebM · আপনার ডিভাইস থেকে</small><input id="videoFile" type="file" accept="video/*"></label>
+<div class="preview" id="preview"><video id="videoPreview" controls></video><div class="fileinfo" id="fileInfo"></div></div>
+</div>
+<div id="linkPanel" style="display:none"><label for="videoUrl">YouTube / ভিডিও URL</label><input id="videoUrl" type="url" placeholder="https://..."><p class="sub" style="margin-top:8px">লিংক থেকে ভিডিও নেওয়া নির্ভর করবে সংশ্লিষ্ট প্ল্যাটফর্মের অনুমতি ও সংযোগের ওপর।</p></div>
+<label>কী তৈরি করতে চান?</label>
+<select id="task"><option value="both">AI ক্লিপ + বাংলা ডাবিং</option><option value="clips">শুধু AI Shorts ক্লিপ</option><option value="dub">শুধু বাংলা ভয়েস ডাবিং</option><option value="captions">বাংলা সাবটাইটেল</option></select>
+<div class="row">
+<div><label>বাংলা ভয়েস</label><select id="voice"><option>পুরুষ — স্বাভাবিক</option><option>পুরুষ — নিউজ প্রেজেন্টার</option><option>নারী — স্বাভাবিক</option></select></div>
+<div><label>ভিডিও ফরম্যাট</label><select id="format"><option>9:16 — Shorts / Reels</option><option>16:9 — YouTube</option><option>1:1 — Square</option></select></div>
+</div>
+<button class="btn" id="startBtn">AI কাজ শুরু করুন</button>
+<div class="status" id="status"></div>
+</section>
+<aside class="card">
+<h2>যা যা থাকবে</h2><p class="sub">ClipBangla AI-এর পরিকল্পিত সুবিধা</p>
+<div class="feature"><div class="ico">✂️</div><div><b>AI অটো ক্লিপিং</b><p>ভিডিওর গুরুত্বপূর্ণ অংশ খুঁজে ছোট ক্লিপ বানানো।</p></div></div>
+<div class="feature"><div class="ico">🎙️</div><div><b>বাংলা ভয়েস ডাবিং</b><p>পুরুষ ও নারী কণ্ঠে বাংলা ভয়েস তৈরি।</p></div></div>
+<div class="feature"><div class="ico">💬</div><div><b>বাংলা সাবটাইটেল</b><p>কথা থেকে বাংলা ক্যাপশন তৈরি ও ভিডিওতে বসানো।</p></div></div>
+<div class="feature"><div class="ico">📱</div><div><b>মোবাইল-ফ্রেন্ডলি</b><p>ফোন থেকেই আপলোড, সেটিংস ও ডাউনলোডের জন্য ডিজাইন।</p></div></div>
+<div class="notice"><b>গুরুত্বপূর্ণ:</b> এটি প্রথম ধাপের ওয়েব ইন্টারফেস। আসল AI ক্লিপিং, ভয়েস তৈরি, রেন্ডার ও ডাউনলোড চালু করতে সার্ভার এবং AI/ভিডিও প্রসেসিং সংযোগ লাগবে। শুধু এই ফাইল দিয়ে সেই কাজগুলো সম্পন্ন হবে না।</div>
+</aside>
+</div>
+<footer>ClipBangla AI · Prototype v1 · আপনার কনটেন্ট ব্যবহারের অধিকার নিশ্চিত করুন।</footer>
+</div>
+<script>
+const uploadTab=document.getElementById('uploadTab'),linkTab=document.getElementById('linkTab');
+const uploadPanel=document.getElementById('uploadPanel'),linkPanel=document.getElementById('linkPanel');
+uploadTab.onclick=()=>{uploadTab.classList.add('active');linkTab.classList.remove('active');uploadPanel.style.display='block';linkPanel.style.display='none'};
+linkTab.onclick=()=>{linkTab.classList.add('active');uploadTab.classList.remove('active');linkPanel.style.display='block';uploadPanel.style.display='none'};
+const file=document.getElementById('videoFile');
+file.addEventListener('change',()=>{const f=file.files[0];if(!f)return;const url=URL.createObjectURL(f);document.getElementById('videoPreview').src=url;document.getElementById('fileInfo').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB';document.getElementById('preview').style.display='block'});
+document.getElementById('startBtn').onclick=()=>{
+ const isUpload=uploadPanel.style.display!=='none', f=file.files[0], url=document.getElementById('videoUrl').value.trim(), status=document.getElementById('status');
+ if(isUpload&&!f){status.style.display='block';status.textContent='আগে একটি ভিডিও ফাইল নির্বাচন করুন।';return}
+ if(!isUpload&&!url){status.style.display='block';status.textContent='আগে একটি ভিডিও লিংক দিন।';return}
+ status.style.display='block';
+ status.textContent='আপনার নির্বাচন সংরক্ষিত হয়েছে। এই প্রোটোটাইপে ভিডিও প্রিভিউ ও সেটিংস কাজ করছে; AI ক্লিপিং/বাংলা ডাবিং চালু করতে ব্যাকএন্ড সংযোগ প্রয়োজন।';
+};
+</script>
+</body></html>
